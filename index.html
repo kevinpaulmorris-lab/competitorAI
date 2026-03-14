@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Epicor Competitive Content Scan — March 13, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e0e;
+    --surface: #161616;
+    --surface-2: #1c1c1c;
+    --border: rgba(255,255,255,0.06);
+    --text-primary: #e8e8e8;
+    --text-dim: #888888;
+    --text-muted: #555555;
+    --accent: #00e5ff;
+    --accent-dim: rgba(0,229,255,0.12);
+    --high: #ff4d4d;
+    --high-dim: rgba(255,77,77,0.1);
+    --medium: #ffaa00;
+    --medium-dim: rgba(255,170,0,0.1);
+    --low: #44cc66;
+    --low-dim: rgba(68,204,102,0.1);
+    --new: #a78bfa;
+    --opportunity: #c084fc;
+    --opportunity-dim: rgba(192,132,252,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.7;
+    font-size: 18px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ── Nav ── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(14,14,14,0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent);
+  }
+
+  .nav-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    min-height: 55vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 24px 0;
+    position: relative;
+    background: linear-gradient(180deg, #111 0%, #0a0a0a 100%);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 0%, rgba(0,229,255,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 20%, rgba(192,132,252,0.04) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    max-width: 768px;
+    margin: 0 auto;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+    padding-bottom: 48px;
+  }
+
+  .hero-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .hero h1 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--text-dim);
+    font-weight: 400;
+    line-height: 1.6;
+    max-width: 560px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 24px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .hero-stat .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .hero-stat .num.c-accent { color: var(--accent); }
+  .hero-stat .num.c-high { color: var(--high); }
+  .hero-stat .num.c-medium { color: var(--medium); }
+  .hero-stat .num.c-opp { color: var(--opportunity); }
+
+  .hero-stat .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+  }
+
+  /* ── Main content ── */
+  .main {
+    max-width: 768px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 10;
+    margin-top: -8px;
+  }
+
+  /* ── Intro blurb ── */
+  .intro {
+    padding: 48px 0 40px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0;
+  }
+
+  .intro p {
+    font-size: 20px;
+    line-height: 1.75;
+    color: var(--text-dim);
+    max-width: 680px;
+  }
+
+  .intro p + p {
+    margin-top: 16px;
+  }
+
+  .intro strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  .intro .highlight {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* ── Executive Summary ── */
+  .exec-summary {
+    padding: 32px 0 40px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 48px;
+  }
+
+  .exec-summary .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--accent);
+    margin-bottom: 24px;
+  }
+
+  .summary-item {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--text-dim);
+  }
+
+  .summary-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .summary-item:first-of-type { padding-top: 0; }
+
+  .summary-item strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  .summary-item a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .summary-item a:hover { opacity: 0.75; }
+
+  /* ── Section headers ── */
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-head h2 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-primary);
+  }
+
+  .section-head .pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: var(--surface-2);
+    color: var(--text-muted);
+    margin-left: auto;
+  }
+
+  .section-spacer { margin-top: 56px; }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 12px;
+    transition: border-color 0.2s;
+  }
+
+  .card:hover { border-color: rgba(255,255,255,0.12); }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .card-title {
+    font-family: 'Manrope', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    flex: 1;
+  }
+
+  .card-title a {
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .card-title a:hover { color: var(--accent); }
+
+  .badge-new {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    background: var(--new);
+    color: #0e0e0e;
+    padding: 3px 8px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 5px 11px;
+    border-radius: 4px;
+  }
+
+  .tag.type {
+    background: var(--surface-2);
+    color: var(--text-muted);
+  }
+
+  .tag.vert {
+    background: var(--accent-dim);
+    color: var(--accent);
+  }
+
+  .tag.t-high {
+    background: var(--high-dim);
+    color: var(--high);
+    border: 1px solid rgba(255,77,77,0.2);
+  }
+
+  .tag.t-med {
+    background: var(--medium-dim);
+    color: var(--medium);
+    border: 1px solid rgba(255,170,0,0.2);
+  }
+
+  .tag.t-low {
+    background: var(--low-dim);
+    color: var(--low);
+    border: 1px solid rgba(68,204,102,0.15);
+  }
+
+  .card-body {
+    font-size: 16px;
+    color: var(--text-dim);
+    line-height: 1.75;
+  }
+
+  .callout {
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+
+  .callout a { color: var(--accent); text-decoration: none; }
+  .callout a:hover { opacity: 0.75; }
+  .callout strong { font-weight: 600; }
+
+  .callout.gap {
+    background: rgba(255,170,0,0.06);
+    border-left: 3px solid var(--medium);
+    color: var(--medium);
+  }
+
+  .callout.detail {
+    background: rgba(0,229,255,0.04);
+    border-left: 3px solid var(--accent);
+    color: var(--text-dim);
+  }
+
+  .callout.detail strong { color: var(--accent); }
+
+  .callout.action {
+    background: rgba(68,204,102,0.06);
+    border-left: 3px solid var(--low);
+    color: var(--low);
+  }
+
+  /* ── Opportunity cards ── */
+  .opp-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--opportunity);
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 12px;
+  }
+
+  .opp-card .opp-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--opportunity);
+    margin-bottom: 6px;
+  }
+
+  .opp-card h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+    line-height: 1.35;
+  }
+
+  .opp-card .theme {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--opportunity);
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .opp-card p {
+    font-size: 16px;
+    color: var(--text-dim);
+    line-height: 1.75;
+  }
+
+  .opp-card p a {
+    color: var(--opportunity);
+    text-decoration: none;
+  }
+
+  .opp-card p a:hover { opacity: 0.75; }
+
+  /* ── Footer ── */
+  footer {
+    margin-top: 64px;
+    padding: 32px 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  footer p {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+
+  footer .author {
+    margin-top: 12px;
+    opacity: 0.4;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 640px) {
+    .hero { min-height: 45vh; }
+    .hero-stats { flex-wrap: wrap; gap: 16px; }
+    .card { padding: 20px; }
+    nav { padding: 12px 16px; }
+    .main { padding: 0 16px; }
+    .hero { padding: 0 16px; }
+  }
+
+  @media print {
+    nav { position: static; background: var(--bg); backdrop-filter: none; }
+    body { background: #000; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Epicor // Content Intel</div>
+  <div class="nav-meta">Weekly Scan</div>
+</nav>
+
+<!-- ── Hero ── -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-date">March 13, 2026</div>
+    <h1>Competitor<br>Content Scan</h1>
+    <p class="hero-sub">Weekly intelligence on Infor, SAP, and industry content targeting Epicor's distribution and manufacturing markets.</p>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="num c-accent">28</span>
+        <span class="label">Tracked</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num c-high">10</span>
+        <span class="label">High Threat</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num c-medium">8</span>
+        <span class="label">Medium</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num c-opp">10</span>
+        <span class="label">Opportunities</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Main ── -->
+<div class="main">
+
+  <!-- Intro -->
+  <div class="intro">
+    <p>Every week, we point our scanner at <strong>Infor</strong>, <strong>SAP</strong>, and the distribution trade press. No login walls. No analyst briefings. Just public URLs, search queries, and pattern recognition.</p>
+    <p>This week we tracked <span class="highlight">28 pieces of content</span> across competitor blogs, product releases, partner ecosystems, and industry publications &mdash; and surfaced <span class="highlight">10 content opportunities</span> Epicor should act on before the other side does.</p>
+  </div>
+
+  <!-- Executive Summary -->
+  <div class="exec-summary">
+    <div class="section-label">Executive Summary</div>
+
+    <div class="summary-item">
+      <strong>Agentic AI is the dominant theme across both Infor and SAP this cycle.</strong> Infor published a major blog on <a href="https://www.infor.com/blog/agentic-ai-transforms-industrial-manufacturing-2026" target="_blank">agentic AI in manufacturing for 2026</a>, while SAP's <a href="https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/manufacturing-in-sap-s-4hana-cloud-public-edition-2602/ba-p/14302265" target="_blank">S/4HANA 2602 release</a> includes agentic AI for production order management and AI-assisted routing proposals. Epicor should ensure its AI messaging keeps pace.
+    </div>
+
+    <div class="summary-item">
+      <strong>SAP's 2602 release dropped with 130+ innovations</strong>, including new <a href="https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/warehouse-management-in-sap-s-4hana-cloud-public-edition-2602-release-what/ba-p/14324258" target="_blank">warehouse management features</a>, manufacturing order combination, and MES integration &mdash; all squarely in Epicor's territory.
+    </div>
+
+    <div class="summary-item">
+      <strong>Infor is pushing CloudSuite Distribution hard</strong> with new <a href="https://www.infor.com/blog/whats-new-in-cloudsuite-distribution" target="_blank">AI-powered Product Recommender, Price Optimization, and a GenAI-powered Product Advisor widget</a>. This directly competes with Epicor Prophet 21 and Eclipse capabilities.
+    </div>
+
+    <div class="summary-item">
+      <strong>Industry sources are signaling a massive ERP modernization wave:</strong> 94% of manufacturers plan to buy a new ERP within two years (<a href="https://www.industryweek.com/sponsored/whitepaper/55356868/2026-mid-market-manufacturing-outlook" target="_blank">IndustryWeek</a>), and the ERP market is forecast to exceed $80 billion in 2026.
+    </div>
+
+    <div class="summary-item">
+      <strong>Tariff disruption is a hot distribution topic</strong> &mdash; Distribution Strategy Group published <a href="https://distributionstrategy.com/tariffs-in-2026-force-wholesale-distributors-to-rethink-pricing-sourcing-and-contracts/" target="_blank">a piece on tariff-driven rethinking</a>. Epicor is already in the conversation with <a href="https://www.epicor.com/en-us/blog/supply-chain-management/managing-tariff-pressure-in-2026-cost-pricing-and-compliance-challenges-for-distributors/" target="_blank">Ben Halverson's Feb 6 blog</a> &mdash; opportunity to build on that with a deeper white paper.
+    </div>
+
+    <div class="summary-item">
+      <strong>SAP GROW Fast is targeting Epicor's midmarket directly</strong> &mdash; promising <a href="https://nttdata-solutions.com/us/blog/sap-grow-fast-accelerating-sap-cloud-erp-for-midmarket-growth/" target="_blank">"go live in weeks"</a> with embedded Joule AI. Partner content (<a href="https://erpsoftwareblog.com/cloud/2026/03/why-mid-market-manufacturers-and-distributors-should-choose-sap-cloud-erp/" target="_blank">Navigator</a>, <a href="https://nttdata-solutions.com/us/blog/sap-grow-fast-accelerating-sap-cloud-erp-for-midmarket-growth/" target="_blank">NTT Data</a>) is pushing hard at mid-market manufacturers and distributors.
+    </div>
+
+    <div class="summary-item">
+      <strong>HVAC distribution AI is heating up</strong> &mdash; <a href="https://www.cnhinews.com/news/article_0f20537f-94cc-5e81-9c6c-7bc41db0d0ef.html" target="_blank">AIIR Products partnered with Texas AirSystems</a> (March 12) on AI-powered HVAC solutions. Neither Infor nor SAP own this space.
+    </div>
+
+    <div class="summary-item">
+      <strong>Epicor's on-prem sunset is being framed by outsiders.</strong> <a href="https://www.cio.com/article/4114170/epicor-sets-timeline-to-sunset-on-prem-erp-as-cloud-becomes-the-only-path-forward.html" target="_blank">CIO</a>, <a href="https://erp.today/epicor-sets-final-on-premises-release-dates-as-cloud-strategy-accelerates/" target="_blank">ERP Today</a>, and consultancies like <a href="https://www.elevatiq.com/post/epicor-on-premise-sunsetcloud-migration-mandate/" target="_blank">Elevatiq</a> are all covering the Kinetic/P21/BisTrack on-prem end dates. The Elevatiq piece is especially pointed &mdash; essentially advising customers to evaluate competitors. Epicor needs to own this conversation with practical, empathetic content before the narrative hardens.
+    </div>
+
+    <div class="summary-item">
+      <strong>AI readiness gap is a powerful stat</strong> &mdash; <a href="https://www.prnewswire.com/news-releases/manufacturing-ai-and-automation-outlook-2026-98-of-manufacturers-exploring-ai-but-only-20-fully-prepared-302665033.html" target="_blank">New industry data</a> shows 98% of manufacturers are exploring AI but only 20% feel fully prepared.
+    </div>
+  </div>
+
+  <!-- ════════ INFOR ════════ -->
+  <div class="section-head">
+    <h2>Infor</h2>
+    <span class="pill">5 items</span>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title"><a href="https://www.infor.com/blog/agentic-ai-transforms-industrial-manufacturing-2026" target="_blank">2026: How Agentic AI Transforms Industrial Manufacturing</a></div>
+    </div>
+    <div class="tags">
+      <span class="tag type">Blog</span>
+      <span class="tag vert">Manufacturing</span>
+      <span class="tag t-high">High Threat</span>
+    </div>
+    <div class="card-body">
+      Positions Infor as the AI-forward manufacturing ERP. Key message: "2026 is not about distant transformation; it's about scaling what already works."
+      <div class="callout gap"><strong>Content gap:</strong> Epicor needs a comparable agentic AI thought leadership piece for manufacturing.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title"><a href="https://www.infor.com/blog/whats-new-in-cloudsuite-distribution" target="_blank">CloudSuite Distribution &mdash; New AI &amp; Workspace Features</a></div>
+    </div>
+    <div class="tags">
+      <span class="tag type">Product Release</span>
+      <span class="tag vert">Distribution</span>
+      <span class="tag t-high">High Threat</span>
+    </div>
+    <div class="card-body">
+      AI-powered Product Recommender, Price Optimization, GenAI Product Advisor, AR Credit Manager workspace, Vendor 360. Direct feature-by-feature competition with Epicor P21/Eclipse.
+      <div class="callout gap"><strong>Content gap:</strong> Epicor should publish competitive response content on its own AI-powered distribution capabilities.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title"><a href="https://www.infor.com/industries/industrial-manufacturing/smart-manufacturing" target="_blank">What is Smart Manufacturing in 2026?</a></div>
+    </div>
+    <div class="tags">
+      <span class="tag type">Industry Page</span>
+      <span class="tag vert">Manufacturing</span>
+      <span class="tag t-med">Medium</span>
+    </div>
+    <div class="card-body">Connected data, digital systems, AI-powered tools for manufacturing operations. Broad positioning play, not deeply differentiated.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title"><a href="https://www.infor.com/resources/cloudsuite-distribution-innovation" target="_blank">CloudSuite Distribution ERP Innovations</a></div>
+    </div>
+    <div class="tags">
+      <span class="tag type">Resource Page</span>
+      <span class="tag vert">Distribution</span>
+      <span class="tag t-med">Medium</span>
+    </div>
+    <div class="card-body">New database platform, AI tools, agentic AI capabilities, robust API library. Reinforces Infor's cloud-native modernization narrative.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title"><a href="https://www.infor.com/resources/data-driven-manufacturing" target="_blank">Data-Driven Manufacturing (White Paper)</a></div>
+    </div>
+    <div class="tags">
+      <span class="tag type">White Paper</span>
+      <span class="tag vert">Manufacturing</span>
+      <span class="tag t-med">Medium</span>
+    </div>
+    <div class="card-body">Real-time insights, AI, predictive maintenance, supply chain optimization, sustainability. Evergreen content but being actively promoted in 2026.</div>
+  </div>
+
+  <!-- ════════ SAP ════════ -->
+  <div class="section-spacer"></div>
+  <div class="section-head">
+    <h2>SAP</h2>
+    <span class="pill">8 items</span>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title"><a href="https://news.sap.com/uk/2026/03/chanelle-pharma-partners-with-sap-to-accelerate-global-growth-and-advance-pharmaceutical-manufacturing-excellence/" target="_blank">Chanelle Pharma Partners with SAP (March 10)</a></div>
+    </div>
+    <div class="tags">
+      <span class="tag type">Press Release</span>
+      <span class="tag vert">Manufacturing (Pharma)</span>
+      <span class="tag t-low">Low</span>
+    </div>
+    <div class="card-body">S/4HANA Cloud implementation for manufacturing and supply chain modernization. Low threat for Epicor's core verticals but shows SAP momentum in mid-market.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title"><a href="https://news.sap.com/2026/02/blueprint-for-supply-chain-resilience-in-2026/" target="_blank">AI, Sustainability, and the New Blueprint for Supply Chain Resilience in 2026</a></div>
+    </div>
+    <div class="tags">
+      <span class="tag type">Thought Leadership</span>
+      <span class="tag vert">Distribution</span>
+      <span class="tag vert">Manufacturing</span>
+      <span class="tag t-high">High Threat</span>
+    </div>
+    <div class="card-body">Positions SAP as the connected supply chain platform. Claims AI agents reduce supplier onboarding from weeks to hours, prevent downtime by 30%, cut lead times by 25%.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title"><a href="https://www.sap.com/blogs/supply-chain-trends-for-2026-from-agentic-ai-to-orchestration" target="_blank">Supply Chain Trends for 2026 &mdash; From Agentic AI to Orchestration</a></div>
+    </div>
+    <div class="tags">
+      <span class="tag type">Blog</span>
+      <span class="tag vert">Distribution</span>
+      <span class="tag vert">Manufacturing</span>
+      <span class="tag t-high">High Threat</span>
+    </div>
+    <div class="card-body">"Orchestration" framing connects planning to execution across logistics, procurement, and manufacturing on a real-time data foundation.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title"><a href="https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/manufacturing-in-sap-s-4hana-cloud-public-edition-2602/ba-p/14302265" target="_blank">SAP S/4HANA Cloud 2602 &mdash; Manufacturing Enhancements</a></div>
+    </div>
+    <div class="tags">
+      <span class="tag type">Product Release</span>
+      <span class="tag vert">Manufacturing</span>
+      <span class="tag t-high">High Threat</span>
+    </div>
+    <div class="card-body">AI-assisted production routing, order combination, agentic AI for production orders. Direct feature competition.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title"><a href="https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/warehouse-management-in-sap-s-4hana-cloud-public-edition-2602-release-what/ba-p/14324258" target="_blank">SAP S/4HANA Cloud 2602 &mdash; Warehouse Management</a></div>
+    </div>
+    <div class="tags">
+      <span class="tag type">Product Release</span>
+      <span class="tag vert">Distribution</span>
+      <span class="tag vert">Manufacturing</span>
+      <span class="tag t-med">Medium</span>
+    </div>
+    <div class="card-body">Production integration, MES integration via CDS views, warehouse enablement. Incremental but relevant to Epicor's WMS positioning.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title"><a href="https://nttdata-solutions.com/us/blog/sap-grow-fast-accelerating-sap-cloud-erp-for-midmarket-growth/" target="_blank">SAP GROW Fast: Midmarket Cloud ERP Acceleration</a></div>
+      <span class="badge-new">New</span>
+    </div>
+    <div class="tags">
+      <span class="tag type">Partner Blog (NTT Data)</span>
+      <span class="tag vert">Manufacturing</span>
+      <span class="tag vert">Distribution</span>
+      <span class="tag t-high">High Threat</span>
+    </div>
+    <div class="card-body">
+      Rapid SAP Cloud ERP deployment &mdash; "go live within weeks" using SAP-validated best practices.
+      <div class="callout detail"><strong>Key detail:</strong> Wave 1 integrates Joule (SAP's GenAI assistant) from day one. Pre-built industry processes, reduced first wave scope for faster time-to-value. SAP partner ecosystem is amplifying this hard.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title"><a href="https://erpsoftwareblog.com/cloud/2026/03/why-mid-market-manufacturers-and-distributors-should-choose-sap-cloud-erp/" target="_blank">Why Mid-Market Manufacturers Should Choose SAP Cloud ERP</a></div>
+      <span class="badge-new">New</span>
+    </div>
+    <div class="tags">
+      <span class="tag type">Partner Blog (Navigator)</span>
+      <span class="tag vert">Manufacturing</span>
+      <span class="tag vert">Distribution</span>
+      <span class="tag t-high">High Threat</span>
+    </div>
+    <div class="card-body">Published March 6, 2026. Four reasons midmarket manufacturers/distributors should adopt SAP Cloud ERP. Targets Epicor's exact buyer profile.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title"><a href="https://blog.nbs-us.com/saps-midmarket-strategy-ai-vision-and-product-direction-for-2026-and-beyond" target="_blank">SAP's Midmarket Strategy, AI Vision &amp; Product Direction for 2026</a></div>
+      <span class="badge-new">New</span>
+    </div>
+    <div class="tags">
+      <span class="tag type">Partner Analysis (NBS)</span>
+      <span class="tag vert">Manufacturing</span>
+      <span class="tag vert">Distribution</span>
+      <span class="tag t-med">Medium</span>
+    </div>
+    <div class="card-body">
+      SAP portfolio strategy &mdash; Joule AI assistant, RAPID1 predictive models, Business Data Cloud.
+      <div class="callout detail"><strong>Key detail:</strong> RAPID1 is a pre-trained AI model for sales forecasting and compliance. SAP Business ByDesign confirmed dead for new customers.</div>
+    </div>
+  </div>
+
+  <!-- ════════ INDUSTRY ════════ -->
+  <div class="section-spacer"></div>
+  <div class="section-head">
+    <h2>Industry Sources</h2>
+    <span class="pill">15 items</span>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title"><a href="https://www.mdm.com/news/technology/technology-provider-news/oracle-netsuite-weaves-ai-workflows-into-next-generation-erp/" target="_blank">Oracle NetSuite AI-Powered ERP</a></div>
+    </div>
+    <div class="tags">
+      <span class="tag type">MDM</span>
+      <span class="tag vert">Distribution</span>
+      <span class="tag t-med">Medium</span>
+    </div>
+    <div class="card-body">NetSuite's next-gen ERP with conversational AI, agentic workflows, natural language search (late 2026). Another competitor to track.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title"><a href="https://distributionstrategy.com/the-10-distribution-trends-that-will-matter-in-2026/" target="_blank">The 10 Distribution Trends That Will Matter in 2026</a></div>
+    </div>
+    <div class="tags">
+      <span class="tag type">Dist. Strategy Group</span>
+      <span class="tag vert">Distribution</span>
+    </div>
+    <div class="card-body">Key distribution trends for 2026. Could inform Epicor's thought leadership calendar.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title"><a href="https://distributionstrategy.com/tariffs-in-2026-force-wholesale-distributors-to-rethink-pricing-sourcing-and-contracts/" target="_blank">Tariffs in 2026 Force Wholesale Distributors to Rethink Everything</a></div>
+    </div>
+    <div class="tags">
+      <span class="tag type">Dist. Strategy Group</span>
+      <span class="tag vert">Distribution</span>
+      <span class="tag vert">Building Supply</span>
+    </div>
+    <div class="card-body">
+      Tariff impact on distributor operations &mdash; pricing, sourcing, contracts.
+      <div class="callout detail"><strong>Note:</strong> Epicor already published <a href="https://www.epicor.com/en-us/blog/supply-chain-management/managing-tariff-pressure-in-2026-cost-pricing-and-compliance-challenges-for-distributors/" target="_blank">"Managing Tariff Pressure in 2026"</a> (Ben Halverson, Feb 6). Opportunity is to expand into a sub-vertical white paper (Building Supply, HVAC, fastener).</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title"><a href="https://distributionstrategy.com/he-future-of-ai-in-distribution-is-no-longer-ahead-its-here/" target="_blank">The Future of AI in Distribution Is No Longer Ahead &mdash; It's Here</a></div>
+    </div>
+    <div class="tags">
+      <span class="tag type">Dist. Strategy Group</span>
+      <span class="tag vert">Distribution</span>
+    </div>
+    <div class="card-body">Real-world AI deployment in wholesale distribution. Epicor could publish customer case studies showing AI in action.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title"><a href="https://www.supplychaindive.com/news/supply-chain-trends-risks-2026-retail-manufacturing/808797/" target="_blank">5 Supply Chain Management Trends to Watch in 2026</a></div>
+    </div>
+    <div class="tags">
+      <span class="tag type">Supply Chain Dive</span>
+      <span class="tag vert">Manufacturing</span>
+      <span class="tag vert">Distribution</span>
+      <span class="tag t-low">Low</span>
+    </div>
+    <div class="card-body">Cost optimization, manufacturing footprint reconfiguration, AI adoption at 91% for mid-market. Useful for framing.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title"><a href="https://www.industryweek.com/webinars/webinar/55359160/erp-modernization-initiatives-how-manufacturers-are-boosting-performance-with-ai-implementation" target="_blank">ERP Modernization with AI (IndustryWeek Webinar, March 12)</a></div>
+    </div>
+    <div class="tags">
+      <span class="tag type">IndustryWeek</span>
+      <span class="tag vert">Manufacturing</span>
+    </div>
+    <div class="card-body">AI tools eliminating bad data, unified operations view, automation. Good candidate for Epicor sponsorship.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title"><a href="https://www.industryweek.com/sponsored/whitepaper/55356868/2026-mid-market-manufacturing-outlook" target="_blank">2026 Mid-Market Manufacturing Outlook (Eide Bailly / IndustryWeek)</a></div>
+      <span class="badge-new">New</span>
+    </div>
+    <div class="tags">
+      <span class="tag type">White Paper</span>
+      <span class="tag vert">Manufacturing</span>
+    </div>
+    <div class="card-body">
+      Technology investment priorities for mid-market manufacturers based on 300+ interviews.
+      <div class="callout detail"><strong>Content opportunity (HIGH):</strong> Epicor could produce a similar data-driven outlook using its own customer base. This format generates press, downloads, and credibility.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title"><a href="https://www.prnewswire.com/news-releases/manufacturing-ai-and-automation-outlook-2026-98-of-manufacturers-exploring-ai-but-only-20-fully-prepared-302665033.html" target="_blank">Manufacturing AI Readiness: 98% Exploring, Only 20% Prepared</a></div>
+      <span class="badge-new">New</span>
+    </div>
+    <div class="tags">
+      <span class="tag type">Industry Report</span>
+      <span class="tag vert">Manufacturing</span>
+    </div>
+    <div class="card-body">
+      AI ambition is widespread but fragmented ERP/MES/SCM systems prevent AI from operating with real-time context.
+      <div class="callout detail"><strong>Content opportunity (HIGH):</strong> "Bridge the readiness gap" is a powerful narrative Epicor can own.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title"><a href="https://www.cnhinews.com/news/article_0f20537f-94cc-5e81-9c6c-7bc41db0d0ef.html" target="_blank">AIIR Products + Texas AirSystems: AI-Powered HVAC Partnership</a></div>
+      <span class="badge-new">New</span>
+    </div>
+    <div class="tags">
+      <span class="tag type">News &middot; March 12</span>
+      <span class="tag vert">HVAC Distribution</span>
+      <span class="tag vert">Building Supply</span>
+    </div>
+    <div class="card-body">
+      AI-powered HVAC solutions for hospitality and multi-family properties.
+      <div class="callout gap"><strong>Content gap:</strong> Neither Infor nor SAP are producing HVAC-specific AI content. Open lane for Epicor.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title"><a href="https://www.mdm.com/article/featured/featured-main/mdm-2026-top-distributors-submissions-are-now-open-through-march-31/" target="_blank">MDM: Top Distributors 2026 &mdash; Submissions Due March 31</a></div>
+      <span class="badge-new">New</span>
+    </div>
+    <div class="tags">
+      <span class="tag type">MDM</span>
+      <span class="tag vert">Distribution</span>
+    </div>
+    <div class="card-body">
+      Annual ranking of top distributors by revenue across 20 product sectors.
+      <div class="callout action"><strong>Action item:</strong> Epicor should ensure key distribution customers are represented.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title">Distribution Strategy Group: March 2026 Webinar Series</div>
+      <span class="badge-new">New</span>
+    </div>
+    <div class="tags">
+      <span class="tag type">Dist. Strategy Group</span>
+      <span class="tag vert">Distribution</span>
+    </div>
+    <div class="card-body">Three March webinars &mdash; AI for sales effectiveness (Mar 11), measuring customers/markets/workforce (Mar 18), forces shaping distribution (Mar 25).</div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title"><a href="https://www.globenewswire.com/news-release/2026/03/05/3250518/0/en/Artificial-Intelligence-for-Manufacturing-Companies-in-2026-SageX-Introduces-AI-Data-Transformation-Layer-to-Eliminate-Manual-ERP-Data-Entry-and-Increase-Profitability.html" target="_blank">SageX: AI Data Transformation Layer for Manufacturing ERP</a></div>
+    </div>
+    <div class="tags">
+      <span class="tag type">GlobeNewswire &middot; March 5</span>
+      <span class="tag vert">Manufacturing</span>
+      <span class="tag t-low">Low</span>
+    </div>
+    <div class="card-body">AI layer to eliminate manual ERP data entry. Niche vendor but signals market demand for ERP data automation.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title"><a href="https://www.cio.com/article/4114170/epicor-sets-timeline-to-sunset-on-prem-erp-as-cloud-becomes-the-only-path-forward.html" target="_blank">Epicor Sets Timeline to Sunset On-Prem ERP (CIO)</a></div>
+      <span class="badge-new">New</span>
+    </div>
+    <div class="tags">
+      <span class="tag type">CIO &middot; Jan 2026</span>
+      <span class="tag vert">Manufacturing</span>
+      <span class="tag vert">Distribution</span>
+      <span class="tag vert">Building Supply</span>
+      <span class="tag t-high">High Threat</span>
+    </div>
+    <div class="card-body">
+      CIO ran Epicor's on-prem sunset announcement with the analyst quote: <em>"It's not customers choosing the cloud; it's about vendors taking alternatives off the table."</em> That framing is being picked up by consultancies and competitors. Kinetic final on-prem release Jan 2028, P21 May 2028, BisTrack July 2028.
+      <div class="callout gap"><strong>Reputation risk:</strong> This narrative is being shaped by others. Epicor needs to own the conversation with empathetic, practical content for its own customers.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title"><a href="https://www.elevatiq.com/post/epicor-on-premise-sunsetcloud-migration-mandate/" target="_blank">Epicor On-Premise Sunset: What You Need to Know (Elevatiq)</a></div>
+      <span class="badge-new">New</span>
+    </div>
+    <div class="tags">
+      <span class="tag type">Elevatiq &middot; Consultancy</span>
+      <span class="tag vert">Manufacturing</span>
+      <span class="tag vert">Distribution</span>
+      <span class="tag t-high">High Threat</span>
+    </div>
+    <div class="card-body">
+      Third-party consultancy framing Epicor's sunset as a "migration mandate" and advising customers to evaluate competitors now. Dual-platform costs, customization challenges, and timeline pressure are the key concerns being amplified.
+      <div class="callout gap"><strong>Urgent:</strong> This is essentially a competitor recruitment pitch disguised as advice. Epicor should publish its own honest, practical migration guide before this framing becomes the default.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <div class="card-title"><a href="https://erp.today/epicor-sets-final-on-premises-release-dates-as-cloud-strategy-accelerates/" target="_blank">Epicor Sets Final On-Premises Release Dates (ERP Today)</a></div>
+      <span class="badge-new">New</span>
+    </div>
+    <div class="tags">
+      <span class="tag type">ERP Today</span>
+      <span class="tag vert">Manufacturing</span>
+      <span class="tag vert">Distribution</span>
+      <span class="tag t-med">Medium</span>
+    </div>
+    <div class="card-body">
+      Straightforward coverage of the timeline. Less editorially charged than the CIO piece, but still positions this as part of a broader industry pattern where "ERP vendors sunset on-premises innovation to concentrate resources on cloud-native architectures."
+    </div>
+  </div>
+
+  <!-- ════════ OPPORTUNITIES ════════ -->
+  <div class="section-spacer"></div>
+  <div class="section-head">
+    <h2>Content Opportunities</h2>
+    <span class="pill">10 ideas</span>
+  </div>
+
+  <div class="opp-card">
+    <div class="opp-num">Opportunity 01</div>
+    <h3>Agentic AI for Distributors: From Automation to Autonomous Operations</h3>
+    <span class="theme">Theme: Intelligence</span>
+    <p>Both Infor and SAP are aggressively messaging agentic AI. Epicor needs a clear, specific point of view on how agentic AI serves distribution workflows &mdash; order management, pricing, inventory optimization. <strong>Most urgent content gap.</strong></p>
+  </div>
+
+  <div class="opp-card">
+    <div class="opp-num">Opportunity 02</div>
+    <h3>Navigating Tariff Disruption: A Sub-Vertical Deep Dive for Distributors</h3>
+    <span class="theme">Theme: Control, Optimization</span>
+    <p>Epicor's <a href="https://www.epicor.com/en-us/blog/supply-chain-management/managing-tariff-pressure-in-2026-cost-pricing-and-compliance-challenges-for-distributors/" target="_blank">Feb 6 tariff blog</a> established a strong foundation. Expand into a white paper with sub-vertical specifics &mdash; how tariffs hit differently in Building Supply vs. HVAC vs. fastener distribution, with Kinetic-powered strategies for each.</p>
+  </div>
+
+  <div class="opp-card">
+    <div class="opp-num">Opportunity 03</div>
+    <h3>The Connected Warehouse: Real-Time Visibility from Dock to Delivery</h3>
+    <span class="theme">Theme: Visibility</span>
+    <p>SAP's warehouse management enhancements and Infor's "Warehouse of the Future" paper indicate this is an active battleground. Epicor should counter with a warehouse/WMS-focused piece highlighting Kinetic's capabilities.</p>
+  </div>
+
+  <div class="opp-card">
+    <div class="opp-num">Opportunity 04</div>
+    <h3>Platform Consolidation: Why Manufacturers are Simplifying Their ERP Stack</h3>
+    <span class="theme">Theme: Scalability</span>
+    <p>IndustryWeek data shows 49% of manufacturers cite platform simplification as a top ERP priority, and 94% plan to buy new ERP within 2 years. Position Kinetic as the right-sized, industry-specific alternative.</p>
+  </div>
+
+  <div class="opp-card">
+    <div class="opp-num">Opportunity 05</div>
+    <h3>AI-Powered Pricing for Distribution: Moving Beyond Cost-Plus</h3>
+    <span class="theme">Theme: Intelligence, Optimization</span>
+    <p>Infor's new Price Optimization and Product Recommender tools make this a competitive necessity. Epicor should showcase its own pricing intelligence with distribution-specific use cases.</p>
+  </div>
+
+  <div class="opp-card">
+    <div class="opp-num">Opportunity 06</div>
+    <h3>AI-Powered HVAC Distribution: From Quoting to Warehouse</h3>
+    <span class="theme">Theme: Intelligence, Optimization</span>
+    <p>No competitor is producing HVAC-specific AI content. With HVAC distribution as a core Epicor vertical and the AIIR/Texas AirSystems partnership showing market momentum, this is an open lane to fill immediately.</p>
+  </div>
+
+  <div class="opp-card">
+    <div class="opp-num">Opportunity 07</div>
+    <h3>The Distribution AI Readiness Playbook</h3>
+    <span class="theme">Theme: Intelligence, Scalability</span>
+    <p>The "98% exploring, 20% prepared" stat is a powerful hook. Publish a playbook showing how mid-market distributors move from AI experimentation to embedded, operational AI using Epicor as the platform.</p>
+  </div>
+
+  <div class="opp-card">
+    <div class="opp-num">Opportunity 08</div>
+    <h3>Why Mid-Market Beats Enterprise: The Case for Right-Sized ERP</h3>
+    <span class="theme">Theme: Scalability, Control</span>
+    <p>SAP GROW Fast and partner content are aggressively targeting Epicor's midmarket. Epicor needs a counter-narrative that positions industry-specific, right-sized ERP as superior to scaled-down enterprise ERP.</p>
+  </div>
+
+  <div class="opp-card">
+    <div class="opp-num">Opportunity 09</div>
+    <h3>Your Cloud Migration, Your Timeline: What Epicor's Cloud Transition Means for Your Business</h3>
+    <span class="theme">Theme: Control, Scalability</span>
+    <p>The <a href="https://www.cio.com/article/4114170/epicor-sets-timeline-to-sunset-on-prem-erp-as-cloud-becomes-the-only-path-forward.html" target="_blank">CIO coverage</a> and the <a href="https://www.elevatiq.com/post/epicor-on-premise-sunsetcloud-migration-mandate/" target="_blank">Elevatiq breakdown</a> are shaping the on-prem sunset narrative in ways that aren't favorable. Epicor should publish a practical, honest guide that lays out exactly what's changing (and what's not), walks through the real support timelines, addresses the cost and customization concerns head-on, and makes the case for cloud on its own merits &mdash; not as a mandate. Tone matters here: respect for long-time customers, not a sales pitch. <strong>Urgent &mdash; the longer this conversation is owned by outsiders, the harder it is to reframe.</strong></p>
+  </div>
+
+  <div class="opp-card">
+    <div class="opp-num">Opportunity 10</div>
+    <h3>The Great ERP Migration: How Mid-Market Distributors Can Navigate the Industry's Biggest Platform Shift</h3>
+    <span class="theme">Theme: Scalability, Visibility &middot; Format: Sponsored Research</span>
+    <p><strong>Recommended format: co-branded research with MDM or Distribution Strategy Group.</strong> The entire industry is going through this &mdash; SAP ECC has ~17,000 holdouts past the 2027 deadline, Infor is pushing CloudSuite, Epicor is sunsetting on-prem. A sponsored research piece with MDM or DSG would survey distributors on migration readiness, pain points, and priorities, then package the findings into a report that Epicor can use for thought leadership, lead gen, and webinar content. Co-branding with an industry research partner gives this credibility that a vendor-only paper can't match. Think: "State of ERP Migration in Distribution, 2026" with MDM's name on the cover alongside Epicor's.</p>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>Epicor Competitive Content Scan</p>
+    <p>Updated March 13, 2026 &middot; Next scan: March 20, 2026</p>
+    <p class="author">Kevin Morris &middot; Epicor Content Strategy</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
